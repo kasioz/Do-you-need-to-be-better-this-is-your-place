@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o project.zip
+      - name: Unzip any zip file
+        run: |
+          unzip -o "*.zip"
+          if [ -d "YourPlaceLearning" ]; then cp -rf YourPlaceLearning/* .; fi
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
